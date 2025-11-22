@@ -1,0 +1,121 @@
+.mindmap-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #f7f6f2, #e7dff1, #d9f0e1);
+  cursor: default;
+}
+
+/* Toolbar */
+.toolbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.toolbar button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0b1020;
+  transition: transform 0.15s;
+}
+
+.toolbar button:hover {
+  transform: scale(1.05);
+}
+
+/* Doodle canvas */
+.doodle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+  z-index: 0;
+}
+
+.doodle-canvas.active {
+  z-index: 1;
+}
+
+/* Nodes */
+.mind-node {
+  position: absolute;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  min-width: 120px;
+  transition: transform 0.1s;
+}
+
+.mind-node:hover {
+  transform: scale(1.03);
+}
+
+.mind-node textarea {
+  width: 100%;
+  height: 60px;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-family: inherit;
+  color: var(--text);
+  font-weight: 600;
+  outline: none;
+}
+
+/* Sticky notes */
+.sticky-note {
+  position: absolute;
+  padding: 10px;
+  border-radius: 8px;
+  min-width: 150px;
+  min-height: 100px;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sticky-note textarea {
+  width: 100%;
+  height: 80px;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+.text-block {
+  position: absolute;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.text-block textarea {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  color: var(--text);
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+}
